@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {View} from 'react-native';
-import {Picker} from '@react-native-community/picker';
+import {Picker} from '@react-native-picker/picker';
 
 import styles, {colors} from '../../styles/styles';
 
@@ -24,7 +24,7 @@ export default function CustomPicker(props) {
           setValue(itemValue);
         }}
         {...props}>
-        {values.map(val => (
+        {values.map((val) => (
           <Picker.Item
             testID={testID + '.' + val.label}
             key={Math.random() * 100000}

@@ -1,5 +1,6 @@
 import React, {useContext, useEffect, useRef, useState} from 'react';
-import {SafeAreaView, SectionList, View} from 'react-native';
+import {SectionList, View} from 'react-native';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
 
 import {
   updateValue,
@@ -554,7 +555,7 @@ export default function Home(props) {
   let isScheduleListEmpty = scheduleListItems.length === 0 ? true : false;
 
   return (
-    <SafeAreaView style={styles.container} testID={pageTitle}>
+    <SafeAreaProvider style={styles.container} testID={pageTitle}>
       <LoadingPopup
         testID={pageTitle + '.loadingPopup'}
         displayPopup={isLoading}
@@ -610,6 +611,6 @@ export default function Home(props) {
           </View>
         )}
       </View>
-    </SafeAreaView>
+    </SafeAreaProvider>
   );
 }

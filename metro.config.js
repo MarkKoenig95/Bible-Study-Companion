@@ -1,25 +1,25 @@
 /**
- * Metro configuration for React Native
- * https://github.com/facebook/react-native
- *
+ * Metro configuration
+ * https://reactnative.dev/docs/metro
+ * https://metrobundler.dev/docs/cli/#get-dependencies-entryfile
+ * @type {import('@react-native/metro-config').MetroConfig}
  * @format
  */
-const defaultSourceExts =
-  require('metro-config/src/defaults/defaults').sourceExts; // Detox recommended
 
-module.exports = {
-  resolver: {
-    sourceExts:
-      process.env.MY_APP_MODE === 'mocked'
-        ? ['mock.js', ...defaultSourceExts]
-        : defaultSourceExts,
-  },
-  transformer: {
-    getTransformOptions: async () => ({
-      transform: {
-        experimentalImportSupport: false,
-        inlineRequires: true,
-      },
-    }),
-  },
+const {getDefaultConfig, mergeConfig} = require('@react-native/metro-config');
+
+module.exports = function (baseConfig) {
+  const defaultConfig = mergeConfig(baseConfig, getDefaultConfig(__dirname));
+  const {
+    resolver: {assetExts, sourceExts},
+  } = defaultConfig;
+
+  return mergeConfig(defaultConfig, {
+    resolver: {
+      sourceExts:
+        process.env.MY_APP_MODE === 'mocked'
+          ? ['mock.js', ...sourceExts]
+          : sourceExts,
+    },
+  });
 };

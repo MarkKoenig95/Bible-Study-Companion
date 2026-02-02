@@ -24,6 +24,7 @@ artifacts/
 ios/BibleStudyCompanion-emboiczgzrnwwcayulefetjnjpns
 ios/ModuleCache.noindex
 ios/SymbolCache.noindex
+**/.xcode.env.local
 
 # Android/IntelliJ
 #
@@ -33,18 +34,16 @@ build/
 gradle.properties
 local.properties
 *.iml
+.cxx/
+*.keystore
+!debug.keystore
+.kotlin/
 
 # node.js
 #
 node_modules/
 npm-debug.log
 yarn-error.log
-
-# BUCK
-buck-out/
-\.buckd/
-*.keystore
-!debug.keystore
 
 # fastlane
 #
@@ -61,7 +60,8 @@ buck-out/
 *.jsbundle
 
 # CocoaPods
-/ios/Pods/
+**/Pods/
+/vendor/bundle/
 
 # React Native Tools
 .vscode/.react
@@ -69,3 +69,17 @@ buck-out/
 # Temporary Files
 ___temp
 android/java_pid58173.hprof
+
+# Temporary files created by Metro to check the health of the file watcher
+.metro-health-check*
+ 
+# testing
+/coverage
+ 
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions

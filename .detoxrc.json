@@ -35,7 +35,7 @@
       "build": "cd android && RN_SRC_EXT=e2e.js ./gradlew app:assembleDebug  app:assembleAndroidTest -DtestBuildType=debug && cd ..",
       "type": "android.emulator",
       "device": {
-        "avdName": "Pixel_4_XL_API_29"
+        "avdName": "Medium_Phone_API_35"
       }
     },
     "android.emu.release": {
@@ -43,7 +43,7 @@
       "build": "cd android && RN_SRC_EXT=e2e.js ./gradlew  app:assembleRelease  app:assembleAndroidTest -DtestBuildType=release && cd ..",
       "type": "android.emulator",
       "device": {
-        "avdName": "Pixel_4_XL_API_29"
+        "avdName": "Medium_Phone_API_35"
       }
     }
   }
